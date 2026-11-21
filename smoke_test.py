@@ -246,6 +246,7 @@ def main():
             path_str = read_clipboard_text()
             saved_path = Path(path_str)
             check("clipboard text is a real file path", saved_path.exists())
+            check("clipboard text has no backslash", "\\" not in path_str)
             if saved_path.exists():
                 try:
                     with Image.open(saved_path) as img:

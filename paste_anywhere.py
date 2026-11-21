@@ -313,6 +313,9 @@ def handle_clip():
         png_bytes = out_path.read_bytes()
         dib_bytes = image_to_dib(img)
         path_str = str(out_path)
+        # The pasted text uses forward slashes. Some terminal apps unescape a
+        # paste, so C:\Users\ryan... arrives with a line break where \r was.
+        text_path = out_path.as_posix()
         hdrop_bytes = build_hdrop(path_str)
         png_format_id = win32clipboard.RegisterClipboardFormat("PNG")
     except Exception as e:
@@ -341,7 +344,7 @@ def handle_clip():
         win32clipboard.SetClipboardData(win32con.CF_DIB, dib_bytes)
         win32clipboard.SetClipboardData(png_format_id, png_bytes)
         win32clipboard.SetClipboardData(win32con.CF_HDROP, hdrop_bytes)
-        win32clipboard.SetClipboardData(win32con.CF_UNICODETEXT, path_str)
+        win32clipboard.SetClipboardData(win32con.CF_UNICODETEXT, text_path)
         log(f"handle_clip: saved and re-set clipboard for {out_path}")
         reset_ok = True
     except Exception as e:

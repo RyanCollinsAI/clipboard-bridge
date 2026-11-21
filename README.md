@@ -20,7 +20,7 @@ When a screenshot lands on it, the bridge saves the image to `Pictures\Clips\cli
 
 | You paste into | You get |
 |---|---|
-| A terminal / coding agent | The file path as text (agents read the path and open the image) |
+| A terminal / coding agent | The file path as text, with forward slashes (agents read the path and open the image) |
 | Word, Google Docs, Paint | The image |
 | Slack, Discord, Gmail, Explorer | The file |
 
@@ -86,6 +86,7 @@ It needs key-based SSH (no password prompt), and a failed copy is logged to `sta
 - A hidden window subscribes to `WM_CLIPBOARDUPDATE` via `AddClipboardFormatListener`.
 - A clipboard update triggers only when a bitmap is present and no text, file, HTML, or RTF format is - so only real screenshots qualify.
 - The image is saved as a PNG, then the clipboard is re-set with `CF_DIB`, a registered `PNG` format, `CF_HDROP`, and `CF_UNICODETEXT` together.
+- The path text uses forward slashes (`C:/Users/...`). Some terminal apps unescape a paste, so `C:\Users\ryan...` would arrive with a line break where `\r` was. Windows reads both forms.
 - A custom marker format is written first, so the bridge never reprocesses its own write.
 - A clipboard sequence-number check aborts the re-set if you copied something else while the bridge was saving, so it never clobbers a newer copy.
 - Activity is logged to `state\bridge.log` next to the script.
